@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add or change a corpus entry
+    url: https://github.com/Protocol-Nok/stellar-tripwire/issues/new
+    about: Entries are authored in stellar-tripwire, not here — open the issue there.

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "xdr_crate": "stellar-xdr 30.0.0 (xdr 4f524bbac80c781c06e4fb5fc93a2d0d331d6705)",
+  "entries": [
+    {
+      "id": "scval-map-key-collision",
+      "title": "ScVal map whose keys of different types convert to the same native key",
+      "cap": null,
+      "xdr_type": "ScVal",
+      "file": "entries/scval-map-key-collision.xdr",
+      "sha256": "90e0fb9b8958a1596f9efd2b25c51cefc96b3c67fdae20fb8df2bcfe8e9cd19e",
+      "source": {
+        "kind": "synthetic",
+        "detail": "u32 1 and symbol \"1\" are distinct ScVal keys; a string-keyed native object cannot hold both"
+      },
+      "sightings": [
+        "https://github.com/stellar/js-stellar-sdk/issues/1789"
+      ],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        },
+        {
+          "kind": "native_preserves_map_entries",
+          "entries": 2
+        }
+      ]
+    },
+    {
+      "id": "muxed-ids-boundary",
+      "title": "Muxed source (id 16) and muxed destination (id u64::MAX)",
+      "cap": "CAP-0027",
+      "xdr_type": "TransactionEnvelope",
+      "file": "entries/muxed-ids-boundary.xdr",
+      "sha256": "9447c8e275ff3e62f7de5baad5a34b4005a633a793066f11d031c3d8e7e87db6",
+      "source": {
+        "kind": "synthetic",
+        "detail": "ids 16 and 18446744073709551615 exercise the full unsigned 64-bit range"
+      },
+      "sightings": [
+        "https://github.com/stellar/js-stellar-sdk/issues/1785",
+        "https://github.com/stellar/wallet-backend/issues/716"
+      ],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        },
+        {
+          "kind": "muxed_ids_roundtrip",
+          "ids": [
+            "16",
+            "18446744073709551615"
+          ]
+        },
+        {
+          "kind": "muxed_id_input",
+          "accept": [
+            "0",
+            "16",
+            "18446744073709551615"
+          ],
+          "reject": [
+            "0x10",
+            " 16 ",
+            "",
+            "-1",
+            "1e3",
+            "18446744073709551616"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-asset-issuer-order",
+      "title": "Pool share asset whose issuers order differently as strkey text and as XDR bytes",
+      "cap": "CAP-0038",
+      "xdr_type": "ChangeTrustAsset",
+      "file": "entries/lp-asset-issuer-order.xdr",
+      "sha256": "2d0afa14686a743f0428d8f681d0a503d301886927a32ccef8ebe7a9d943beb2",
+      "source": {
+        "kind": "synthetic",
+        "detail": "valid for the network: asset_a issuer bytes < asset_b issuer bytes"
+      },
+      "sightings": [
+        "https://github.com/stellar/js-stellar-sdk/issues/1766"
+      ],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        },
+        {
+          "kind": "liquidity_pool_asset_order",
+          "fee": 30,
+          "pool_id": "e1f0ef456a49f48e42f5082b9f320a899daf0a84187f0153b6275b771ea6e36d"
+        }
+      ]
+    },
+    {
+      "id": "set-options-signed-payload-signer",
+      "title": "SetOptions adding a CAP-40 signed-payload signer with a 5-byte payload",
+      "cap": "CAP-0040",
+      "xdr_type": "TransactionEnvelope",
+      "file": "entries/set-options-signed-payload-signer.xdr",
+      "sha256": "dcb980ce34b9f8df7b0c019471f79a96a5975502febf7b93356e5ffbc388c727",
+      "source": {
+        "kind": "synthetic",
+        "detail": "the P... strkey is 40-100 bytes, longer than any other key an indexer stores"
+      },
+      "sightings": [
+        "https://github.com/stellar/wallet-backend/issues/729",
+        "https://github.com/stellar/wallet-backend/issues/716"
+      ],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        },
+        {
+          "kind": "signed_payload_strkey",
+          "strkey": "PADTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGAAAAAC55LN654AQAAAAZQ7Q"
+        }
+      ]
+    }
+  ]
+}

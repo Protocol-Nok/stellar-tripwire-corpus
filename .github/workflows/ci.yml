@@ -1,0 +1,28 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 validate.py
+
+  regeneration-matches-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: clone stellar-tripwire at the pinned ref
+        run: |
+          ref="$(cat ref.txt)"
+          git clone --depth 1 --branch "$ref" https://github.com/Protocol-Nok/stellar-tripwire /tmp/stellar-tripwire
+      - name: regenerate and diff against what's committed
+        run: |
+          cargo run --release --manifest-path /tmp/stellar-tripwire/Cargo.toml -p tripwire -- generate /tmp/out
+          diff -u /tmp/out/manifest.json manifest.json
+          diff -rq /tmp/out/entries entries
+          echo "regenerated output matches the committed corpus exactly"
