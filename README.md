@@ -42,15 +42,19 @@ CAP or a public sighting. It does not decode XDR — that assertion lives in
 
 ## What's in it today
 
-| Entry | Sighting |
-|---|---|
-| `scval-map-key-collision` | [js-stellar-sdk#1789](https://github.com/stellar/js-stellar-sdk/issues/1789) |
-| `muxed-ids-boundary` | [js-stellar-sdk#1785](https://github.com/stellar/js-stellar-sdk/issues/1785), [wallet-backend#716](https://github.com/stellar/wallet-backend/issues/716) |
-| `lp-asset-issuer-order` | [js-stellar-sdk#1766](https://github.com/stellar/js-stellar-sdk/issues/1766) |
-| `set-options-signed-payload-signer` | [wallet-backend#729](https://github.com/stellar/wallet-backend/issues/729), [wallet-backend#716](https://github.com/stellar/wallet-backend/issues/716) |
+| Entry | Source | Sighting |
+|---|---|---|
+| `scval-map-key-collision` | synthetic | [js-stellar-sdk#1789](https://github.com/stellar/js-stellar-sdk/issues/1789) |
+| `muxed-ids-boundary` | synthetic | [js-stellar-sdk#1785](https://github.com/stellar/js-stellar-sdk/issues/1785), [wallet-backend#716](https://github.com/stellar/wallet-backend/issues/716) |
+| `lp-asset-issuer-order` | synthetic | [js-stellar-sdk#1766](https://github.com/stellar/js-stellar-sdk/issues/1766) |
+| `set-options-signed-payload-signer` | synthetic | [wallet-backend#729](https://github.com/stellar/wallet-backend/issues/729), [wallet-backend#716](https://github.com/stellar/wallet-backend/issues/716) |
+| `captured-testnet-signed-payload-signer` | **captured** — a real transaction, testnet ledger 4437357 | [wallet-backend#716](https://github.com/stellar/wallet-backend/issues/716), [wallet-backend#729](https://github.com/stellar/wallet-backend/issues/729) |
 
-All four are synthetic (built from the official `stellar-xdr` types, not captured
-from a live ledger); see [stellar-tripwire's ADR 0002](https://github.com/Protocol-Nok/stellar-tripwire/blob/main/docs/adr/0002-synthetic-before-captured.md).
+Synthetic entries are built from the official `stellar-xdr` types, not captured
+from a live ledger; see [stellar-tripwire's ADR 0002](https://github.com/Protocol-Nok/stellar-tripwire/blob/main/docs/adr/0002-synthetic-before-captured.md).
+The captured entry is checked in verbatim from a real network response; see
+[ADR 0003](https://github.com/Protocol-Nok/stellar-tripwire/blob/main/docs/adr/0003-captured-entry-provenance.md)
+for exactly how and where it was fetched.
 
 ## Updating this corpus
 

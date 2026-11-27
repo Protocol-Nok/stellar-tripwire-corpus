@@ -119,6 +119,31 @@
           "strkey": "PADTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGAAAAAC55LN654AQAAAAZQ7Q"
         }
       ]
+    },
+    {
+      "id": "captured-testnet-signed-payload-signer",
+      "title": "A real testnet SetOptions adding a CAP-40 signed-payload signer",
+      "cap": "CAP-0040",
+      "xdr_type": "TransactionEnvelope",
+      "file": "entries/captured-testnet-signed-payload-signer.xdr",
+      "sha256": "7bbbcb0681f9b7b8310547745fdfd59203f0c39f0684360aafa46de8ccdf90b7",
+      "source": {
+        "kind": "captured",
+        "detail": "Stellar testnet, ledger 4437357, tx d9f78749cd01297cd5f22c7f2c798c9eec93d56f399e1c4cc2f8977ca52b9fed, captured 2026-11-27 via GET horizon-testnet.stellar.org/transactions/<hash>, field envelope_xdr, base64-decoded and checked in verbatim"
+      },
+      "sightings": [
+        "https://github.com/stellar/wallet-backend/issues/716",
+        "https://github.com/stellar/wallet-backend/issues/729"
+      ],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        },
+        {
+          "kind": "signed_payload_strkey",
+          "strkey": "PBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSAAAAAAB55LN6AANMS"
+        }
+      ]
     }
   ]
 }
