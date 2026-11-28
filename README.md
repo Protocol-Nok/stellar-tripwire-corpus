@@ -27,7 +27,7 @@ hand-rolling it, use the [`tripwire` CLI](https://github.com/Protocol-Nok/stella
 or the [GitHub Action](https://github.com/Protocol-Nok/stellar-tripwire-action):
 
 ```sh
-tripwire run . --adapter <your-adapter>
+tripwire run . -- <your-adapter>
 ```
 
 ## Validate the corpus itself
