@@ -6,7 +6,20 @@ regeneration is logged here under `[Unreleased]`, newest first.
 
 ## [Unreleased]
 
+### Added
+- The replay corpus (`replay/manifest.json`, `replay/entries/`), published
+  here for the first time: 2 entries for stellar-tripwire's indexer replay
+  harness, a different kind of check from the root corpus's (whole ledgers
+  and the facts an indexer must report from them, not single decoded
+  values). See `replay/SCHEMA.md` and
+  [stellar-tripwire's replay protocol](https://github.com/Protocol-Nok/stellar-tripwire/blob/main/docs/replay-protocol.md).
+  Validated the same way as the root corpus, with its own `replay/validate.py`.
+
 ### Changed
+- Regenerated from stellar-tripwire
+  [v0.1.6](https://github.com/Protocol-Nok/stellar-tripwire/releases/tag/v0.1.6).
+  The root corpus is unchanged (still the same 5 entries) — this bump is
+  about the new replay corpus above, not a root-corpus content change.
 - Regenerated from stellar-tripwire
   [v0.1.4](https://github.com/Protocol-Nok/stellar-tripwire/releases/tag/v0.1.4):
   5 entries, up from 4. Adds `captured-testnet-signed-payload-signer`, the first

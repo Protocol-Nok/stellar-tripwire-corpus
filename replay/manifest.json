@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "xdr_crate": "stellar-xdr 30.0.0 (xdr 4f524bbac80c781c06e4fb5fc93a2d0d331d6705)",
+  "entries": [
+    {
+      "id": "captured-signed-payload-signer-ledger",
+      "title": "A real CAP-40 signed-payload signer, added, inside a minimal ledger",
+      "cap": "CAP-0040",
+      "file": "entries/captured-signed-payload-signer-ledger.xdr",
+      "sha256": "06c2e9d396fc6923b5f636d455492ef89f1baa6eed1a099e0eccb619303da1b4",
+      "source": {
+        "kind": "real_tx_synthetic_ledger",
+        "detail": "The transaction is real, captured from Stellar testnet (see tripwire-corpus's captured-testnet-signed-payload-signer entry for provenance). The surrounding ledger -- header, hashes, close time, the account's prior state -- is synthetic: structurally valid, not chain-valid. ledger_seq is a placeholder (2), not the real testnet ledger number."
+      },
+      "sightings": [
+        "https://github.com/stellar/wallet-backend/issues/716",
+        "https://github.com/stellar/wallet-backend/issues/729"
+      ],
+      "observations": [
+        {
+          "kind": "signer_added",
+          "account_id": "GBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSBB7B",
+          "signer_key": "PBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSAAAAAAB55LN6AANMS"
+        }
+      ]
+    },
+    {
+      "id": "cap73-sac-trust-ledger",
+      "title": "A trustline created by a Soroban InvokeHostFunction call (CAP-0073 SAC trust()), not a ChangeTrust operation",
+      "cap": "CAP-0073",
+      "file": "entries/cap73-sac-trust-ledger.xdr",
+      "sha256": "a2471f147e0b3ff6b973441e8b9d6d3659972693342e00c37f716b4afa48515a",
+      "source": {
+        "kind": "synthetic",
+        "detail": "Everything here is constructed: a minimal InvokeHostFunction operation calling a contract's trust function, and the trustline ledger-entry change a correct stellar-core would have produced from it. The contract address and the issuer/holder accounts are placeholders -- this reproduces wallet-backend#731's shape structurally, not byte for byte."
+      },
+      "sightings": [
+        "https://github.com/stellar/wallet-backend/issues/731"
+      ],
+      "observations": [
+        {
+          "kind": "trustline_created",
+          "account_id": "GAIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCF6M",
+          "asset": "USD:GARCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCFRVX"
+        }
+      ]
+    }
+  ]
+}

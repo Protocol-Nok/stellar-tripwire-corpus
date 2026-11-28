@@ -9,6 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 validate.py
+      - run: python3 replay/validate.py
 
   regeneration-matches-source:
     runs-on: ubuntu-latest
@@ -25,4 +26,10 @@ jobs:
           cargo run --release --manifest-path /tmp/stellar-tripwire/Cargo.toml -p tripwire -- generate /tmp/out
           diff -u /tmp/out/manifest.json manifest.json
           diff -rq /tmp/out/entries entries
-          echo "regenerated output matches the committed corpus exactly"
+          echo "regenerated root corpus matches what's committed exactly"
+      - name: regenerate the replay corpus and diff against what's committed
+        run: |
+          cargo run --release --manifest-path /tmp/stellar-tripwire/Cargo.toml -p tripwire -- replay generate /tmp/out-replay
+          diff -u /tmp/out-replay/manifest.json replay/manifest.json
+          diff -rq /tmp/out-replay/entries replay/entries
+          echo "regenerated replay corpus matches what's committed exactly"
