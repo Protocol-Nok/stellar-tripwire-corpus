@@ -144,6 +144,24 @@
           "strkey": "PBCK2RYYLIYOSHBEL2FQLAVRSHRH3GP3ID476SGKBV7BEZHMQ6NSAAAAAAB55LN6AANMS"
         }
       ]
+    },
+    {
+      "id": "soroban-auth-nested-address-credentials",
+      "title": "Soroban authorization entry: address credentials, nonce i64::MIN, three-level invocation tree",
+      "cap": "CAP-0046-11",
+      "xdr_type": "SorobanAuthorizationEntry",
+      "file": "entries/soroban-auth-nested-address-credentials.xdr",
+      "sha256": "977415b412a35ae93b80702ab520e28dc61edb6a3265e598260649aee7fbf189",
+      "source": {
+        "kind": "synthetic",
+        "detail": "any int64 is a valid nonce (the network only requires it unused), so a negative one is legal; the tree is vault.deposit -> [token_a.transfer, strategy.invest -> token_b.transfer], recursion two levels below the root"
+      },
+      "sightings": [],
+      "checks": [
+        {
+          "kind": "roundtrip"
+        }
+      ]
     }
   ]
 }

@@ -6,6 +6,22 @@ regeneration is logged here under `[Unreleased]`, newest first.
 
 ## [Unreleased]
 
+### Changed
+- Regenerated from stellar-tripwire
+  [v0.2.0](https://github.com/Protocol-Nok/stellar-tripwire/releases/tag/v0.2.0):
+  root corpus 6 entries, up from 5 (adds `soroban-auth-nested-address-credentials`,
+  CAP-0046-11, the first entry to populate a `SorobanAuthorizationEntry`); replay
+  corpus 4 entries, up from 2 (adds `cap67-classic-payment-transfer-event-ledger`
+  and `captured-pubnet-claimed-sponsored-balance-ledger`, the latter wrapping a
+  real pubnet transaction for wallet-backend#677). `xdr_crate` and every
+  previously-published entry in both corpora are byte-identical to the `v0.1.6`
+  snapshot.
+  Also fixes `.github/workflows/ci.yml` and `SOURCE.md`'s regeneration commands,
+  which still passed `-p tripwire` for both the root and replay `generate`
+  calls — stellar-tripwire's CLI package was renamed to `stellar-tripwire`
+  before `v0.1.6` was cut, so this would have broken on this bump regardless of
+  which entries changed. Closes #2.
+
 ### Added
 - The replay corpus (`replay/manifest.json`, `replay/entries/`), published
   here for the first time: 2 entries for stellar-tripwire's indexer replay

@@ -44,6 +44,53 @@
           "asset": "USD:GARCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCFRVX"
         }
       ]
+    },
+    {
+      "id": "cap67-classic-payment-transfer-event-ledger",
+      "title": "A classic Payment whose transfer is reported as a CAP-0067 contract event, in a transaction with no Soroban meta",
+      "cap": "CAP-0067",
+      "file": "entries/cap67-classic-payment-transfer-event-ledger.xdr",
+      "sha256": "20b57b4a7ec57149f0010e3455d363e1366e93f971146d743b309bb245352076",
+      "source": {
+        "kind": "synthetic",
+        "detail": "Everything here is constructed, in the protocol 23+ meta shape: LedgerCloseMetaV2 (CAP-0063) with TransactionMetaV4 (CAP-0067). One classic Payment of 25000000 stroops of USD, neither party the issuer and no memo, so the event data is a plain i128. The transfer event's contract is the USD Stellar Asset Contract address derived for \"Test SDF Network ; September 2015\", and the fee event's is the native one. fee_processing is left empty even though the fee event is present, the same simplification as the other replay entries. No public sighting: CAP-0067's own design rationale states the assumption this tests (\"TransactionMetaV3 assumed events would only be emitted for Soroban\")."
+      },
+      "sightings": [],
+      "observations": [
+        {
+          "kind": "asset_transferred",
+          "from": "GBCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIRCEIZCA",
+          "to": "GBKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKVKK3J",
+          "asset": "USD:GBTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGN6QS",
+          "amount": "25000000"
+        }
+      ]
+    },
+    {
+      "id": "captured-pubnet-claimed-sponsored-balance-ledger",
+      "title": "A real pubnet claim of a sponsored claimable balance, where the sponsor is changed by the operation but named nowhere in the envelope",
+      "cap": "CAP-0033",
+      "file": "entries/captured-pubnet-claimed-sponsored-balance-ledger.xdr",
+      "sha256": "32ffe7acd8d13750b98868f3703ff593ba9faceb98e94ce3183a03ad375acccd",
+      "source": {
+        "kind": "real_tx_synthetic_ledger",
+        "detail": "The transaction is real: pubnet ledger 59280000 (protocol 23, closed 2025-10-08T00:12:58Z), transaction 74484df641d3e35247756d30eb833a30af9bfd516f1ce8394bb593b084cd6410, index 12 of 317 in tx_processing. Read on 2026-12-14 from the AWS public blockchain data lake, https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC77B3FF--59264000-59327999/FC77757F--59280000.xdr.zst (zstd LedgerCloseMetaBatch, sha256 9b0b469f30562f24a29273e112d6a20590ef45cc675229f28cf8794446e5f912). Two pieces were re-encoded from it unchanged: the envelope (the tx-set member whose pubnet hash matches) and its whole TransactionResultMetaV1 (result pair, fee_processing, TransactionMetaV4, post_tx_apply_fee_processing). The generator recomputes the hash from the envelope and requires it to match the result pair. The ledger around them is synthetic: header (real ledger_seq and protocol version, zeroed hashes and close time) and a one-transaction tx set. Found in a published sweep of pubnet ledgers on wallet-backend#677."
+      },
+      "sightings": [
+        "https://github.com/stellar/wallet-backend/issues/677"
+      ],
+      "observations": [
+        {
+          "kind": "transaction_participant",
+          "transaction_hash": "74484df641d3e35247756d30eb833a30af9bfd516f1ce8394bb593b084cd6410",
+          "account_id": "GBRPHZ3YHXW5ADK3PHEC2SJMC4NDTLX6MA2O2I3KYDPCEXGKRAPLWGGR"
+        },
+        {
+          "kind": "transaction_participant",
+          "transaction_hash": "74484df641d3e35247756d30eb833a30af9bfd516f1ce8394bb593b084cd6410",
+          "account_id": "GAYUSR2YAYWIDOXHJ37IKUOX2MLCBT4EVLXOU2G2VDB34TCWKSL3WC6H"
+        }
+      ]
     }
   ]
 }
