@@ -41,3 +41,26 @@ verifier, and by `replay/validate.py` here.
 
 Breaking changes to this shape bump `schema`, independently of the root
 `manifest.json`'s own `schema` field — the two corpora can version separately.
+
+## Schema bumps and `replay/validate.py`
+
+`replay/validate.py` declares `SCHEMA_VERSIONS`, the set of replay schema
+versions it can check (currently `{1}`), and rejects any other `schema` with an
+error naming both the found version and the supported set. When stellar-tripwire
+ships a breaking shape change to the replay manifest:
+
+1. Bump `schema` in the generated `replay/manifest.json` and republish the
+   snapshot here, without hand-editing `replay/manifest.json` or
+   `replay/entries/` (see `CONTRIBUTING.md`).
+2. Add the new version to `SCHEMA_VERSIONS` in `replay/validate.py` and update
+   this document's version heading.
+3. If the shape actually changed, add a version-dispatch branch in
+   `replay/validate.py` keyed on `schema`, checking each version against its own
+   shape, and keep the older branches while their versions remain in
+   `SCHEMA_VERSIONS`.
+
+Old snapshots are expected to keep re-validating against a newer validator as
+long as their schema version remains in `SCHEMA_VERSIONS`. If a version is
+retired from that set, snapshots on that version are pinned to the validator
+committed alongside them in git history, not expected to pass HEAD's validator.
+The unsupported-schema error path is exercised by `tests/test_validate.py`.

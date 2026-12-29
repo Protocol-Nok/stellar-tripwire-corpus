@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SCHEMA_VERSION = 1
+SCHEMA_VERSIONS = {1}
 
 
 def fail(messages):
@@ -23,8 +23,10 @@ def main():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     problems = []
 
-    if manifest.get("schema") != SCHEMA_VERSION:
-        problems.append(f"schema is {manifest.get('schema')!r}, this validator reads {SCHEMA_VERSION}")
+    schema = manifest.get("schema")
+    if schema not in SCHEMA_VERSIONS:
+        supported = ", ".join(str(v) for v in sorted(SCHEMA_VERSIONS))
+        problems.append(f"unsupported schema {schema!r}, this validator knows {{{supported}}}")
 
     seen_ids = set()
     for entry in manifest.get("entries", []):
